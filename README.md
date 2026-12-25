@@ -35,6 +35,7 @@ A los pocos minutos estará en `https://bojackhorseman31.github.io/Olivenza3d/`.
 | `js/taller.js` | Texturas dibujadas por código y piezas básicas: muros, torres, casas |
 | `js/obra.js` | Animación de construcción: hiladas, andamios, obreros, grúas y polvo |
 | `js/mapa.js` | Escena: terreno, edificios, gente, cámara, vuelo, sombras y nombres |
+| `favicon.ico`, `iconos/` | Icono de la pestaña y de la pantalla de inicio |
 | `fotos/` | Fotos y grabados de las fichas |
 
 Los scripts comparten variables globales y deben cargarse en el orden de `index.html`.
