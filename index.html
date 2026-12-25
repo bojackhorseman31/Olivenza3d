@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Murallas de Olivenza en 3D</title>
+<meta name="claude:search" content="Mapa 3D interactivo de la evolución de las murallas de Olivenza, de hacia 1230 a hoy. Una línea de tiempo de once etapas levanta y derriba el castillo, las cercas medievales y la fortificación abaluartada de nueve baluartes. Se sobrevuela tocando la pantalla, y los nombres aparecen al acercarse, con foto y enlace. Maqueta detallada con sillería, tejados, campos, casas distintas en cada época, niños, carretas y soldados, al estilo de Age of Empires. Maqueta histórica, atlas de fortificaciones.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans:wght@500;700&family=Grenze+Gotisch:wght@500;600&display=swap">
+<style>
+/* pergamino, tinta sepia, rojo de rúbrica y ocre de cordaje */
+:root{color-scheme:light dark;--perga:light-dark(#f4e9d0,#2a2018);--claro:light-dark(#fcf5e4,#382b1f);--hondo:light-dark(#e6d4ab,#1d150f);--tinta:light-dark(#3b2a1b,#f1e4c8);--suave:light-dark(#6d5439,#c9b48d);--rubro:light-dark(#a02a1c,#f08a70);--raya:light-dark(#cbb384,#5d4932);--gotica:"Grenze Gotisch",Alegreya,Georgia,serif;
+--hoja:radial-gradient(110% 80% at 15% 0,var(--claro),transparent 65%),radial-gradient(90% 90% at 100% 100%,var(--hondo),transparent 60%),var(--perga);--calma:cubic-bezier(.3,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;position:fixed;inset:0;overscroll-behavior:none;background:var(--perga);color:var(--tinta);font:17px/1.45 Alegreya,Georgia,serif;overflow:hidden}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:700;text-wrap:balance}
+a{color:var(--rubro);text-underline-offset:3px}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rubro);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{position:absolute;inset:0;overflow:hidden}
+#scene{position:absolute;inset:0 0 var(--bajo,0px);overflow:hidden;background:light-dark(#d9dcc9,#2b2a22)}
+#scene::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 110px #3a240c47}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#scene canvas:active{cursor:grabbing}
+#wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;font-size:19px;background:var(--hoja)}
+#wait::before{content:"";width:46px;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 1h8l-2 9 9-2v8l-9-2 2 9H8l2-9-9 2V8l9 2z' fill='%23a52a1c' stroke='%23fbf3df' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M12 4.500v15M4.500 12h15' stroke='%23fbf3df' stroke-width='1.700'/%3E%3C/svg%3E") center/contain no-repeat}
+#lema{position:absolute;left:16px;top:max(10px,env(safe-area-inset-top));font:500 31px/1 var(--gotica);color:#fff8e6;text-shadow:0 0 3px #2a1805,0 1px 9px #2a1805b0;pointer-events:none}
+#tags button{position:absolute;left:0;top:0;border:0;background:none;padding:9px 7px 15px;color:#fffaf0;font:700 12.5px/14px "Alegreya Sans",Calibri,sans-serif;letter-spacing:.01em;white-space:nowrap;text-align:center;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;touch-action:manipulation;user-select:none;-webkit-user-select:none;text-shadow:0 0 2px #1c1408,0 0 3px #1c1408,0 1px 5px #1c1408}
+#tags button.v{opacity:1;visibility:visible}
+#tags button::before{content:"";position:absolute;left:50%;bottom:3px;height:11px;border-left:1px solid #fffc;filter:drop-shadow(0 0 1px #1c1408)}
+#tags button::after{content:"";position:absolute;left:50%;bottom:0;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #fff}
+#tags button:hover span,#tags button[aria-pressed=true] span{color:#ffe2a0;text-decoration:underline;text-underline-offset:3px}
+#pista{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);margin:0;color:#fffaf0;font-size:16px;font-style:italic;line-height:1.25;text-align:center;text-shadow:0 0 3px #1c1408,0 0 7px #1c1408,0 1px 8px #1c1408;pointer-events:none}
+#pista[hidden]{display:none}
+#tools{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:grid;width:34px;padding:3px 0;border-radius:17px;background:light-dark(#f8efdae0,#2a2018e0);box-shadow:0 2px 12px #2a18053d}
+#tools button{position:relative;height:35px;padding:0;border:0;background:none;display:grid;place-items:center;color:var(--suave);opacity:.72;transition:color .3s,opacity .3s;touch-action:manipulation}
+#tools button::before{content:"";position:absolute;inset:0 -8px 0 -7px}
+#tools button:hover,#tools button:not([aria-pressed]){opacity:1}
+#tools button[aria-pressed=true]{color:var(--rubro);opacity:1}
+#tools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+#tools button[aria-pressed=true] svg{fill:color-mix(in srgb,currentColor 16%,transparent)}
+@media(pointer:coarse){#tools .lupa{display:none}}
+#note{position:absolute;left:12px;bottom:18px;width:min(410px,calc(100% - 24px));max-height:calc(100% - 28px);overflow:hidden auto;overscroll-behavior:contain;background:var(--hoja);border-radius:12px;padding:12px;box-shadow:0 4px 22px #2a180559,inset 0 0 0 1px var(--raya);font-size:16px;line-height:1.3;display:grid;grid-template-columns:108px minmax(0,1fr);gap:0 13px;align-items:start;animation:sube .45s var(--calma)}
+@keyframes sube{from{opacity:0;transform:translateY(10px)}}
+#note[hidden]{display:none}#note.sin{grid-template-columns:minmax(0,1fr);padding-left:16px}#note h3{font-size:19px;margin:1px 32px 5px 0;color:var(--rubro)}#note p{margin:0 0 5px}
+#nWeb{display:inline-block;font-weight:700;padding:4px 0;overflow-wrap:break-word}#nPie{display:block;font-size:13px;line-height:1.25;color:var(--suave)}
+#nFoto{padding:0;border:0;background:var(--hondo);border-radius:7px;overflow:hidden;width:108px;height:132px}#nFoto[hidden]{display:none}#nFoto img{width:100%;height:100%;object-fit:cover;display:block}
+#bClose{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;font-size:23px;color:var(--suave)}
+#foto{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:52px 14px 20px;background:#1d140cf7;color:#f6ead0;overflow:hidden auto}#foto::backdrop{background:#1d140c}
+#bFoto{position:fixed;right:6px;top:4px;width:46px;height:46px;border:0;background:none;color:inherit;font-size:30px}
+#fotos{display:grid;gap:22px;justify-items:center}#fotos figure{margin:0;width:fit-content;max-width:100%}#fotos img{display:block;max-width:100%;max-height:calc(100vh - 150px);border-radius:5px;margin:auto}#fotos figcaption{font-size:16px;margin-top:8px;max-width:640px}#fotos a{color:#f3bd8a}
+/* hoja con la época y su texto */
+#hoja{position:absolute;left:18px;top:62px;width:min(340px,28vw);max-height:calc(100% - 82px);display:flex;flex-direction:column;background:var(--hoja);border-radius:14px;box-shadow:0 4px 26px #2a18054d,inset 0 0 0 1px var(--raya);overflow:hidden}
+#hoja h2{flex:none}
+#bAbre{display:grid;grid-template-columns:auto minmax(0,1fr) 20px;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 16px;border:0;background:none;text-align:left}
+#year{font:600 35px/1 var(--gotica);color:var(--rubro);white-space:nowrap}#title{font-size:19px;line-height:1.1}
+#bAbre svg{width:18px;height:18px;fill:none;stroke:var(--suave);stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--calma)}.abierta #bAbre svg{transform:rotate(180deg)}
+#plie{min-height:0;display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s var(--calma),visibility .55s}.abierta #plie{grid-template-rows:1fr;visibility:visible}
+#side{min-height:0;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;overflow-wrap:break-word;container-type:inline-size;scrollbar-width:thin;scrollbar-color:var(--raya) transparent}
+#dentro{padding:4px 18px 26px}
+#side p{margin:0 0 11px}
+#text p:first-child::first-letter{float:left;font:600 55px/.8 var(--gotica);color:var(--rubro);padding:4px 8px 0 0}
+#facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0;padding:11px 0;border-block:1px solid var(--raya)}
+#facts div{overflow:hidden;padding:0 9px;border-left:1px solid var(--raya);font-size:14.5px;line-height:1.18;color:var(--suave)}#facts div:first-child{border:0;padding-left:0}
+#facts b{display:block;font-size:clamp(17px,5.4cqi,21px);line-height:1.15;color:var(--tinta)}
+#cert{font-style:italic;color:var(--suave)}#cert b{color:var(--rubro);font-style:normal}
+#size{margin-top:20px}#size h3,#src h3{font-size:18px;margin-bottom:8px}
+#bars>div{display:grid;grid-template-columns:88px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:15.5px;padding:3px 0}
+#bars i{height:9px;border-radius:5px;background:var(--c);min-width:4px}#bars span:last-child{text-align:right}
+#bars .off{opacity:.38}#size small,#src{font-size:15.5px;color:var(--suave)}
+details{margin-top:16px;border-top:1px solid var(--raya)}summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--rubro);cursor:pointer;font-size:17px}
+#src ul{margin:0;padding-left:18px}#src li{margin-bottom:6px}
+/* línea de tiempo: un cabo de cordaje con la cruz de la Orden de Cristo */
+#time{position:absolute;left:calc(50% + min(180px,15vw));bottom:18px;transform:translateX(-50%);width:min(660px,66vw);display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;padding:3px 10px;background:var(--hoja);border-radius:28px;box-shadow:0 4px 22px #2a180547,inset 0 0 0 1px var(--raya)}
+#time button{width:34px;height:48px;padding:0;border:0;background:none;display:grid;place-items:center;color:var(--suave);touch-action:manipulation;transition:color .3s,opacity .3s}
+#time button:hover{color:var(--rubro)}#bPlay{color:var(--rubro)!important}
+#time svg{width:14px;height:14px;fill:currentColor}
+#time button:disabled{opacity:.3;cursor:default}
+#track{position:relative;height:50px;margin-inline:8px;--x:calc(8px + (100% - 16px)*var(--p,0))}
+#track:has(input:focus-visible){outline:2px solid var(--rubro);outline-offset:2px;border-radius:12px}
+#track input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
+#cabo,#hilo{position:absolute;left:4px;top:15px;height:6px;border-radius:3px}
+#cabo{right:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cpath d='M0 0h8v6H0z' fill='%23d8c394'/%3E%3Cpath d='M-3 6.500C1 6.500 1-.5 5-.5M5 6.500c4 0 4-7 8-7' fill='none' stroke='%23b39a63' stroke-width='1.300'/%3E%3C/svg%3E") 0 0/8px 6px}
+#hilo{width:calc(var(--x) - 4px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cpath d='M0 0h8v6H0z' fill='%23b98a3a'/%3E%3Cpath d='M-3 6.500C1 6.500 1-.5 5-.5M5 6.500c4 0 4-7 8-7' fill='none' stroke='%237d5722' stroke-width='1.300'/%3E%3C/svg%3E") 0 0/8px 6px;transition:width 1.1s var(--calma)}
+#cruz{position:absolute;left:var(--x);top:5px;width:26px;height:26px;margin-left:-13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 1h8l-2 9 9-2v8l-9-2 2 9H8l2-9-9 2V8l9 2z' fill='%23a52a1c' stroke='%23fbf3df' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M12 4.500v15M4.500 12h15' stroke='%23fbf3df' stroke-width='1.700'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 2px #2a180566);transition:left 1.1s var(--calma)}
+#ticks{position:absolute;inset:0;font:700 13px/1 "Alegreya Sans",Calibri,sans-serif;color:var(--suave)}
+#ticks span{position:absolute;top:34px;transform:translateX(-50%);transition:color .5s}
+#ticks span::before{content:"";position:absolute;left:50%;top:-21px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--claro);box-shadow:0 0 0 1.500px var(--suave);visibility:visible;transition:background .8s}
+#ticks .ya::before{background:#b98a3a}#ticks .on{color:var(--rubro)}#ticks .on::before{opacity:0}
+@media(max-width:820px){#app{--bajo:calc(104px + env(safe-area-inset-bottom))}#ticks .min{color:transparent}
+#pie{position:absolute;left:0;right:0;bottom:0;background:var(--hoja);border-radius:20px 20px 0 0;box-shadow:0 -3px 22px #2a180547;padding-bottom:env(safe-area-inset-bottom)}
+#pie::before{content:"";display:block;width:38px;height:4px;border-radius:2px;margin:7px auto -3px;background:var(--raya)}
+#hoja{position:static;width:auto;max-height:none;background:none;box-shadow:none;border-radius:0}#side{max-height:54vh;max-height:54dvh}
+#bAbre{min-height:54px;padding:4px 18px}#year{font-size:33px}#title{font-size:18px}
+#time{position:static;transform:none;width:auto;background:none;box-shadow:none;border-radius:0;padding:0 8px 3px}}
+</style>
+<main id="app">
+<section id="scene" aria-label="Maqueta 3D"><div id="wait">Levantando las murallas de Olivenza…</div><h1 id="lema">Olivenza</h1><div id="tags"></div>
+<div id="tools" role="group" aria-label="Vista del mapa"><button id="bFly" aria-label="Volar sobre la ciudad" title="Volar sobre la ciudad" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.500 8.500C4.500 5.200 8 6 10 10c2-4 5.500-4.800 8.500-1.500-3-.7-5.700.6-8.500 5-2.800-4.400-5.500-5.700-8.500-5z"/></svg></button><button id="bTop" aria-label="Ver en planta" title="Ver en planta" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.2 3.4 4-.6-.7 4 3 2.2-3.4 1.8.3 4-3.9-1L10 18.4l-1.7-2.8-3.8 1 .3-4-3.3-1.8 3-2.2-.7-4 4 .6z"/></svg></button><button id="bHouse" aria-label="Mostrar casas" title="Mostrar casas" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 9.5L10 3l7.500 6.500M4.500 8.200V17h11V8.200M8.300 17v-4.500h3.400V17"/></svg></button><button id="bTag" aria-label="Mostrar todos los nombres" title="Mostrar todos los nombres" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.500 3h7l8 8-6.500 6.500-8.500-8.500zM6.200 6.600h.1"/></svg></button><button class="lupa" id="bIn" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.500v11M4.500 10h11"/></svg></button><button class="lupa" id="bOut" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.500 10h11"/></svg></button></div>
+<p id="pista">Toca para volar hacia allí. Mantén para avanzar.</p><div id="note" aria-live="polite" hidden><button id="nFoto"><img alt=""></button><div><h3></h3><p></p><a id="nWeb" target="_blank" rel="noopener"></a><small id="nPie"></small></div><button id="bClose" aria-label="Cerrar">×</button></div></section>
+<div id="pie"><article id="hoja"><h2><button id="bAbre" aria-controls="side" aria-expanded="false"><span id="year"></span><span id="title"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 12.500l6-6 6 6"/></svg></button></h2>
+<div id="plie"><div id="side"><div id="dentro"><div id="text"></div><div id="facts"></div><p id="cert"></p>
+<div id="size"><h3>Superficie que encierra cada muralla</h3><div id="bars"></div><small>Medida sobre esta planta. Fernandina y manuelina son estimaciones.</small></div>
+<details id="src"><summary>Fuentes y método</summary>
+<p>La planta está calcada del mapa de <a href="https://www.openstreetmap.org/#map=17/38.68600/-7.10060">OpenStreetMap</a> (© colaboradores, ODbL): baluartes conservados, castillo, puertas y calles. Precisión aproximada de 2 a 3 m. Las alturas están exageradas 1,4 veces y el terreno de la ciudad se ha allanado.</p>
+<p>Las calles son las actuales en todas las etapas, también en los barrios de fuera de la muralla, que solo aparecen en «Hoy»; no consta aquí un plano de calles de cada siglo. Los tipos de casa siguen estudios de la región, no edificios concretos de Olivenza. Casas, campos, olivos, vecinos, soldados, caballos, cañones, garitas, banderas y campamentos son ilustrativos, y las figuras van a mayor tamaño que el real. Las colinas del horizonte no reproducen el relieve verdadero.</p>
+<p>Las fotos y los grabados son de Wikimedia Commons, recortados y reducidos. Cada uno lleva su autor y su licencia al ampliarlo. Cuando no hay foto libre de un lugar, la ficha lo dice.</p>
+<p>Los caminos que unen el centro con el Calvario, San Francisco, los conventos y las salidas antes de que haya casas son una suposición. Siguen calles actuales, salvo algún tramo que se pierde, y no constan en un plano de cada época.</p>
+<p>Las obras entre una época y otra también son ilustrativas: duran segundos, no siglos, el orden en que se acaban torres, baluartes y fosos es inventado, y los andamios, las grúas y los obreros están a mayor escala para que se vean.</p>
+<h3>Bibliografía consultada</h3><ul>
+<li><a href="http://ahmaix.es/wp-content/uploads/2020/03/FortifAbalOlivenzaXVII-JGBlanco.pdf">J. García Blanco, la fortificación abaluartada en el siglo XVII</a></li>
+<li><a href="https://www.redalyc.org/pdf/653/65323999005.pdf">F. J. Pizarro Gómez, arquitectura y urbanismo de Olivenza (2010)</a></li>
+<li><a href="https://dialnet.unirioja.es/descarga/articulo/7949674.pdf">La plaza de Olivenza en 1801/02</a></li>
+<li><a href="https://dialnet.unirioja.es/descarga/articulo/7927779.pdf">J. M. Vázquez Ferrera, sobre el baluarte de San Juan de Dios</a></li>
+<li><a href="https://miscastillos.blog/wp-content/uploads/2017/10/olivenza-fortificaciones-recopilacic3b3n-rafael-lara.pdf">R. Lara, recopilación sobre las fortificaciones</a></li>
+<li><a href="http://jgverdejo.blogspot.com/2016/02/olivenza-fortificada.html">Olivenza fortificada, planos de 1663 a 1851</a></li>
+<li><a href="https://www.historyofwar.org/articles/siege_olivenza_1811_1st.html">J. Rickard, el asedio francés de enero de 1811</a></li>
+<li><a href="https://www.dip-badajoz.es/cultura/ceex/reex_digital/reex_LXXIV/2018/T.%20LXXIV%20n.%201%202018%20en.-abr/94401.pdf">Revista de Estudios Extremeños (2018), tropas de guarnición y Dragones de Olivença</a></li>
+<li>Plano antiguo del recinto medieval y plano francés de 1811, vistos en una captura de baja resolución</li>
+<li><a href="https://ler.letras.up.pt/uploads/ficheiros/17408.pdf">M. S. A. Conde, casas y espacios domésticos del siglo XII</a></li>
+<li><a href="https://ler.letras.up.pt/uploads/ficheiros/2850.pdf">M. C. Falcão Ferreira, casas de Santarém en el siglo XV</a></li>
+<li><a href="https://www.losviajeros.com/Blogs.php?b=9077">Crónica de viaje con las casas bajas y chimeneas de Olivenza</a></li>
+<li><a href="https://www.dip-badajoz.es/municipios/municipio_dinamico/historia/index_historia.php?codigo=108">Diputación de Badajoz, historia de Olivenza</a></li></ul></details></div></div></div></article>
+<nav id="time" aria-label="Línea de tiempo"><button id="bPlay" aria-label="Reproducir"><svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg></button><button id="bPrev" aria-label="Etapa anterior"><svg viewBox="0 0 20 20"><path d="M14 2L4 10l10 8z"/></svg></button><div id="track"><div id="cabo"></div><div id="hilo"></div><div id="ticks" aria-hidden="true"></div><div id="cruz"></div><input id="stage" type="range" min="0" max="10" step="1" value="0" aria-label="Etapa"></div><button id="bNext" aria-label="Etapa siguiente"><svg viewBox="0 0 20 20"><path d="M6 2l10 8-10 8z"/></svg></button></nav></div>
+</main><dialog id="foto" aria-label="Foto ampliada"><button id="bFoto" aria-label="Cerrar foto">×</button><div id="fotos"></div></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/fichas.js"></script>
+<script src="js/taller.js"></script>
+<script src="js/obra.js"></script>
+<script src="js/mapa.js"></script>
+</body></html>
