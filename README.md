@@ -37,7 +37,7 @@ A los pocos minutos estará en `https://bojackhorseman31.github.io/Olivenza3d/`.
 | `js/monumentos.js` | Puerta del Calvario, iglesias, ayuntamiento y conventos |
 | `js/plazas.js` | Paseo Grande y Paseo Chico, con su empedrado |
 | `js/gente.js` | Ropa de los vecinos en cada época |
-| `js/calles.js` | Nombres portugueses de las calles y sus placas de azulejo |
+| `js/calles.js` | Nombres portugueses de las calles y sus placas de azulejo (desactivadas: `VER_PLACAS`) |
 | `js/mapa.js` | Escena: terreno, edificios, gente, cámara, vuelo, sombras y nombres |
 | `favicon.ico`, `iconos/` | Icono de la pestaña y de la pantalla de inicio |
 | `fotos/` | Fotos y grabados de las fichas |

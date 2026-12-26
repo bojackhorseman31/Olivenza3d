@@ -22,5 +22,6 @@ const CALLES=(()=>{const A=(x,y)=>[-7.1008+(x-760.5)*6.7055e-6,38.687-(y-418)*5.
 {n:'Paseo de Hernán Cortés',p:'Paseo de|Hernán Cortés',a:'Antigo Largo do Castelo',ll:[-7.09809,38.68478],t:'Largo es plaza: la del castillo.',f:['pgl']}]})();
 const esc_=t=>t.split('|').join('<br>'),PLACA=c=>'<span class="az"><i></i><b>'+esc_(c.p)+'</b><em>'+esc_(c.a)+'</em></span>';
 /* cada placa se coloca sobre el eje de la calle más cercana del modelo */
-const ROTULOS=ST_=>CALLES.map(c=>{const w=W([574.2+(c.ll[0]+7.1018)*86890/1.0352,158.8-(c.ll[1]-38.6889)*111320/1.0352]);let m=1e9,q=w;if(!/^(Plaza|Avenida)/.test(c.n))ST_.forEach(l=>{for(let i=0;i<l.length-1;i++){const a=l[i],e=sub(l[i+1],a),t=Math.max(0,Math.min(1,((w[0]-a[0])*e[0]+(w[1]-a[1])*e[1])/(e[0]*e[0]+e[1]*e[1]||1))),p=add(a,e,t),d=len(sub(p,w));if(d<m){m=d;q=p}}});c.d=m;return[m<16?q:w,7,c.n,[9],'a',c.a.replace('|',' ')+'. '+c.t,1,c]});
+const VER_PLACAS=false; // true para volver a mostrar las placas de las calles
+const ROTULOS=ST_=>!VER_PLACAS?[]:CALLES.map(c=>{const w=W([574.2+(c.ll[0]+7.1018)*86890/1.0352,158.8-(c.ll[1]-38.6889)*111320/1.0352]);let m=1e9,q=w;if(!/^(Plaza|Avenida)/.test(c.n))ST_.forEach(l=>{for(let i=0;i<l.length-1;i++){const a=l[i],e=sub(l[i+1],a),t=Math.max(0,Math.min(1,((w[0]-a[0])*e[0]+(w[1]-a[1])*e[1])/(e[0]*e[0]+e[1]*e[1]||1))),p=add(a,e,t),d=len(sub(p,w));if(d<m){m=d;q=p}}});c.d=m;return[m<16?q:w,7,c.n,[9],'a',c.a.replace('|',' ')+'. '+c.t,1,c]});
 CALLES.forEach(c=>FICHA[c.n]=c.f);
