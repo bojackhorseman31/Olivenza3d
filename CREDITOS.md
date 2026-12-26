@@ -42,6 +42,8 @@ Calcadas de [OpenStreetMap](https://www.openstreetmap.org/copyright), © colabor
 
 El contorno, las palmeras y el empedrado del Paseo Grande y del Paseo Chico, y la planta de las casas del perímetro de la muralla medieval, siguen la ortofoto del PNOA, © Instituto Geográfico Nacional, CC BY 4.0.
 
+La Casa de la Misericordia sigue `misericordia.jpg`, el plano y la foto de fachada de la Dirección General del Catastro y la misma ortofoto.
+
 ## Software y tipografías
 
 - [three.js](https://threejs.org/) r128, licencia MIT, cargado desde cdnjs.

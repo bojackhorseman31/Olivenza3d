@@ -37,7 +37,7 @@ a{color:var(--rubro);text-underline-offset:3px}button{font:inherit;color:inherit
 #tags button::after{content:"";position:absolute;left:50%;bottom:0;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #fff}
 #tags button:hover span,#tags button[aria-pressed=true] span{color:#ffe2a0;text-decoration:underline;text-underline-offset:3px}
 #pista{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);margin:0;color:#fffaf0;font-size:16px;font-style:italic;line-height:1.25;text-align:center;text-shadow:0 0 3px #1c1408,0 0 7px #1c1408,0 1px 8px #1c1408;pointer-events:none}
-#pista[hidden]{display:none}
+#pista[hidden]{display:none}#pista:has(+#note:not([hidden])){visibility:hidden}
 #tools{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:grid;width:34px;padding:3px 0;border-radius:17px;background:light-dark(#f8efdae0,#2a2018e0);box-shadow:0 2px 12px #2a18053d}
 #tools button{position:relative;height:35px;padding:0;border:0;background:none;display:grid;place-items:center;color:var(--suave);opacity:.72;transition:color .3s,opacity .3s;touch-action:manipulation}
 #tools button::before{content:"";position:absolute;inset:0 -8px 0 -7px}
@@ -84,7 +84,7 @@ a{color:var(--rubro);text-underline-offset:3px}button{font:inherit;color:inherit
 details{margin-top:16px;border-top:1px solid var(--raya)}summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--rubro);cursor:pointer;font-size:17px}
 #src ul{margin:0;padding-left:18px}#src li{margin-bottom:6px}
 /* línea de tiempo: un cabo de cordaje con la cruz de la Orden de Cristo */
-#time{position:absolute;left:calc(50% + min(180px,15vw));bottom:18px;transform:translateX(-50%);width:min(660px,66vw);display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;padding:3px 10px;background:var(--hoja);border-radius:28px;box-shadow:0 4px 22px #2a180547,inset 0 0 0 1px var(--raya)}
+#time{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);transition:left .55s var(--calma);width:min(660px,66vw);display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;padding:3px 10px;background:var(--hoja);border-radius:28px;box-shadow:0 4px 22px #2a180547,inset 0 0 0 1px var(--raya)}
 #time button{width:34px;height:48px;padding:0;border:0;background:none;display:grid;place-items:center;color:var(--suave);touch-action:manipulation;transition:color .3s,opacity .3s}
 #time button:hover{color:var(--rubro)}#bPlay{color:var(--rubro)!important}
 #time svg{width:14px;height:14px;fill:currentColor}
@@ -100,6 +100,9 @@ details{margin-top:16px;border-top:1px solid var(--raya)}summary{min-height:44px
 #ticks span{position:absolute;top:34px;transform:translateX(-50%);transition:color .5s}
 #ticks span::before{content:"";position:absolute;left:50%;top:-21px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--claro);box-shadow:0 0 0 1.500px var(--suave);visibility:visible;transition:background .8s}
 #ticks .ya::before{background:#b98a3a}#ticks .on{color:var(--rubro)}#ticks .on::before{opacity:0}
+/* en pantalla ancha la ficha va encima de la línea de tiempo, y las dos se apartan si se abre el texto */
+@media(min-width:821px){#note{left:50%;translate:-50% 0;bottom:92px;width:min(460px,calc(100% - 40px));max-height:calc(100% - 180px);transition:left .55s var(--calma)}#pista{bottom:92px}
+#app:has(.abierta) :is(#note,#pista),.abierta #time{left:calc(50% + min(180px,15vw))}}
 @media(max-width:820px){#app{--bajo:calc(104px + env(safe-area-inset-bottom))}#ticks .min{color:transparent}
 #pie{position:absolute;left:0;right:0;bottom:0;background:var(--hoja);border-radius:20px 20px 0 0;box-shadow:0 -3px 22px #2a180547;padding-bottom:env(safe-area-inset-bottom)}
 #pie::before{content:"";display:block;width:38px;height:4px;border-radius:2px;margin:7px auto -3px;background:var(--raya)}
@@ -119,6 +122,7 @@ details{margin-top:16px;border-top:1px solid var(--raya)}summary{min-height:44px
 <p>Las calles son las actuales en todas las etapas, también en los barrios de fuera de la muralla, que solo aparecen en «Hoy»; no consta aquí un plano de calles de cada siglo. Los tipos de casa siguen estudios de la región, no edificios concretos de Olivenza. Casas, campos, olivos, vecinos, soldados, caballos, cañones, garitas, banderas y campamentos son ilustrativos, y las figuras van a mayor tamaño que el real. Las colinas del horizonte no reproducen el relieve verdadero.</p>
 <p>Las fotos y los grabados son de Wikimedia Commons, recortados y reducidos. Cada uno lleva su autor y su licencia al ampliarlo. Cuando no hay foto libre de un lugar, la ficha lo dice.</p>
 <p>La Puerta del Calvario, las dos iglesias, la portada del ayuntamiento y el convento de San Juan de Dios se han modelado a partir de fotos actuales de Wikimedia Commons, con la planta de OpenStreetMap. Tienen el mismo aspecto en todas las épocas en que aparecen, aunque cambiaron con los siglos. Las alturas y los detalles son aproximados.</p>
+<p>La Casa de la Misericordia sigue una foto de Wikimedia Commons, el plano y la foto de fachada del <a href="https://www.sedecatastro.gob.es/">Catastro</a> y la ortofoto. La capilla aparece desde 1642 con el aspecto que tomó en 1732, y el hospital, desde 1801. El patio y la parte trasera están simplificados.</p>
 <p>El contorno, las palmeras y el dibujo del empedrado del Paseo Grande y del Paseo Chico, en «Hoy», siguen la <a href="https://pnoa.ign.es/">ortofoto del PNOA</a> (© Instituto Geográfico Nacional, CC BY 4.0) y fotos actuales. Los motivos están simplificados.</p>
 <p>La ropa de los vecinos cambia con las épocas de forma orientativa y no copia ningún documento concreto.</p>
 <p>En «Hoy», la manzana de la torre del Reloj, del ayuntamiento a la puerta de los Ángeles, sigue la planta de la ortofoto del PNOA. La casa de la esquina se ha modelado a partir de una foto actual. El resto del perímetro de la muralla medieval se ha completado del mismo modo: casas donde el muro desapareció, y tramos a la vista con palmeras, árboles o parque donde se conserva. Las fachadas, salvo la de la esquina y la portada del ayuntamiento, son orientativas.</p>

@@ -86,9 +86,9 @@ const CASAS=['Una sola planta, muros de tapia sobre base de piedra y muy pocos h
 'Fachadas encaladas en hilera, zócalo de color, rejas y grandes chimeneas de tipo alentejano, como las que aún se ven en las casas bajas junto a la muralla. Algunas casas del centro tienen dos plantas y balcones.',
 'Casas blancas de una a tres plantas, con azoteas y garajes. La altura y la forma de cada una son ilustrativas.'];
 let cur=0;
-/* la hoja se abre y se cierra; en pantalla ancha empieza abierta */
+/* la hoja se abre y se cierra; empieza siempre plegada */
 const abre=v=>{$('pie').classList.toggle('abierta',v);$('bAbre').setAttribute('aria-expanded',v);$('bAbre').title=v?'Cerrar el texto':'Leer sobre esta época'};
-$('bAbre').onclick=()=>abre(!$('pie').classList.contains('abierta'));abre(innerWidth>820);
+$('bAbre').onclick=()=>abre(!$('pie').classList.contains('abierta'));abre(false);
 function panel(){const s=ST[cur];if($('year').textContent&&!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const i of['year','title','side'])$(i).animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'});$('year').textContent=s.y;$('title').textContent=s.n;$('text').innerHTML=s.t.map(p=>`<p>${p}</p>`).join('')+`<p><b>Las casas.</b> ${CASAS[s.a[0]<3?0:s.a[0]<6?1:s.a[0]<9?2:3]}</p>`;
  $('facts').innerHTML=s.f.map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('');$('cert').innerHTML=s.c;
  $('bars').innerHTML=NAMES.map(([k,n,i])=>`<div class="${cur<i?'off':''}"><span>${n}</span><i style="--c:${COL[k]};width:${HA[k]/HA.a*100}%"></i><span>${k==='f'||k==='m'?'≈ ':''}${nf(HA[k])} ha</span></div>`).join('');

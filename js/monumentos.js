@@ -150,6 +150,34 @@ function sanFrancisco(o,i,ig,s){cuartel(o,i,[0,2,3],8,2,s,M.cal,{zoc:caliza});cu
  el(c,M.cal,s);el(g,caliza,s);el(z,M.negro,s,{cast:false});el(r,M.teja,s);el(pu,puerta,s,{cast:false})}
 /* brocal con agua en el centro del patio */
 const fuente=(c,s)=>{const g=new G(),a=new G();g.cyl(c,2.3,0,.55,14);g.cyl(c,.4,.5,1.5,8,.25);g.cyl(c,.95,1.5,1.7,10);a.cyl(c,1.95,.5,.58,14);el(g,caliza,s,{cast:false});el(a,M.negro,s,{cast:false})};
+/* ---------- Santa Casa de la Misericordia ----------
+   capilla en la esquina (e1) y hospital a su lado (e2). A: esquina; u: Caridad abajo; w: calle Espíritu Santo.
+   Planta del plano de parcelas y de la ortofoto; fachada según fotos actuales. */
+function misericordia({A,u,w,L,P},e1,e2){const H=13,cp=9.7,fuera=(d,h)=>{const n=right(d);return n[0]*h[0]+n[1]*h[1]>0?n.map(v=>-v):n},o=fuera(u,w),ol=fuera(w,u),
+ juego=()=>({c:new G(),g:new G(),z:new G(),pu:new G(),h:new G(),t:new G(),zo:new G()}),
+ pinta=(K,s)=>{el(K.c,M.cal,s);el(K.g,caliza,s);el(K.zo,zocalo,s,{cast:false});for(const[g,m]of[[K.z,M.negro],[K.h,M.negro],[K.pu,puerta]])if(g.p.length)el(g,m,s,{cast:false});el(K.t,M.teja,s)},
+ Q=(s0,s1,d0,d1)=>[P(s0,d0),P(s1,d0),P(s1,d1),P(s0,d1)],
+ /* cuerpo con tejado a dos aguas; largo: la cumbrera sigue la calle Caridad */
+ nave=(K,s0,s1,d0,d1,h,R,largo,b=0,v=.3)=>{const X=(s,d,y)=>{const q=P(s,d);return[q[0],y/VX,q[1]]};K.c.prism(Q(s0,s1,d0,d1),b/VX,h/VX);if(largo){const m=(d0+d1)/2;K.t.q(X(s0,d0-v,h+.05),X(s1,d0-v,h+.05),X(s1,m,h+R),X(s0,m,h+R));K.t.q(X(s0,d1+.3,h+.05),X(s1,d1+.3,h+.05),X(s1,m,h+R),X(s0,m,h+R));for(const s of[s0,s1])K.c.t(X(s,d0,h),X(s,d1,h),X(s,m,h+R-.1))}else{const m=(s0+s1)/2;K.t.q(X(s0-.3,d0,h+.05),X(s0-.3,d1,h+.05),X(m,d1,h+R),X(m,d0,h+R));K.t.q(X(s1+v,d0,h+.05),X(s1+v,d1,h+.05),X(m,d1,h+R),X(m,d0,h+R));for(const d of[d0,d1])K.c.t(X(s0,d,h),X(s1,d,h),X(m,d,h+R-.1))}},
+ cornisa=(K,f,a,b)=>{f.box(K.c,a,b,H-.95,H-.5,0,.28);f.box(K.c,a,b,H-.5,H,0,.55);f.box(K.c,a,b,H,H+.95,-.45,0)},
+ zoc=(K,f,a,b)=>{f.box(K.zo,a,b,0,2.6,0,.08);for(const y of[.85,1.7])f.box(K.c,a,b,y,y+.05,.05,.1)},
+ reja=(K,f,x,a,y0,y1)=>{for(let q=-a-.12;q<=a+.13;q+=(2*a+.24)/6)f.box(K.h,x+q-.03,x+q+.03,y0-.1,y1+.1,.2,.26);for(const y of[y0-.1,(y0+y1)/2,y1+.04])f.box(K.h,x-a-.15,x+a+.15,y,y+.07,.2,.28)},
+ baja=(K,f,x)=>{f.vano(K.g,K.z,x,.66,1.5,4.7,.24,.13,1);f.box(K.c,x-1.1,x+1.1,4.95,5.15,0,.4);reja(K,f,x,.72,1.5,4.7)},
+ balcon=(K,f,x)=>{f.vano(K.g,K.z,x,.58,7.3,10.1,.22,.13,1);f.box(K.g,x-1,x+1,10.3,10.5,0,.3);f.box(K.g,x-1.05,x+1.05,6.95,7.15,0,.75);for(let q=-1;q<=1.01;q+=.25)f.box(K.h,x+q-.025,x+q+.025,7.15,8.4,.66,.71);f.box(K.h,x-1.03,x+1.03,8.4,8.48,.64,.73);for(const q of[-1,1])f.box(K.h,x+q*1-.03,x+q*1+.03,8.4,8.48,0,.7)},
+ portal=(K,f,x,fr)=>{f.box(K.g,x-1.35,x+1.35,0,4.7,0,.14);f.box(K.pu,x-1,x+1,0,4.35,0,.2);f.box(K.z,x-.03,x+.03,0,4.35,0,.23);for(const q of[-1,1]){const y=x+q*1.62;f.box(K.g,y-.38,y+.38,0,.75,0,.8);f.cil(K.g,y,.4,.27,.75,4.3,.23,9);f.box(K.g,y-.36,y+.36,4.3,4.7,0,.76)}f.box(K.g,x-2.1,x+2.1,4.7,5.25,0,.72);f.box(K.g,x-2.25,x+2.25,5.25,5.5,0,.92);if(fr){f.poly(K.g,[[x-2.1,5.5],[x+2.1,5.5],[x,6.85]],0,.7);for(const q of[-1,1]){f.box(K.g,x+q*2-.18,x+q*2+.18,5.5,5.95,.2,.56);f.bola(K.g,x+q*2,6.2,.38,.27)}f.box(K.h,x-.04,x+.04,6.85,8,.3,.38);f.box(K.h,x-.3,x+.3,7.45,7.53,.3,.38)}};
+ /* capilla del Espíritu Santo */
+ {const K=juego(),f=new Fa(A,u,o),l=new Fa(A,w,ol),x=6.1;K.c.prism(Q(0,cp,0,22),0,H/VX);nave(K,.35,cp-.35,4.6,21.8,H+3,1.8,false,H-.2);nave(K,0,cp-1.2,22,26.4,8.4,1.4,true);
+  cornisa(K,f,-.3,cp);cornisa(K,l,-.3,22);f.box(K.c,0,cp,6.45,6.65,0,.09);zoc(K,f,1.9,x-2);zoc(K,f,x+2,cp);zoc(K,l,1.6,26.4);for(const[F,b]of[[f,1.9],[l,1.6]]){F.box(K.g,-.12,b,0,1.5,0,.13);F.box(K.g,-.12,b-.3,1.5,2.9,0,.13)}
+  portal(K,f,x,1);f.vano(K.g,K.z,5.5,.6,7.9,10.4,.28,.16,1);f.box(K.g,4.4,6.6,10.65,10.85,0,.42);f.poly(K.g,[[4.45,10.85],[6.55,10.85],[5.5,11.65]],0,.34);reja(K,f,5.5,.5,7.9,10.4);
+  for(const[d,y]of[[9,8.4],[15,8.4]])l.vano(K.g,K.z,d,.5,y,y+1.7,.2,.13,1);
+  /* espadaña de dos arcos */
+  const y0=14.5,ar=(m)=>f.arco(m,.62,y0,16.2).reverse();f.box(K.c,1.5,6.2,H,y0,-.95,.05);f.poly(K.c,[[2,y0],[2,17.9],[5.7,17.9],[5.7,y0],...ar(4.72),...ar(2.98)],-.85,-.05);f.box(K.c,1.8,5.9,17.75,18,-.98,.08);f.poly(K.c,[[2.3,18],[5.4,18],[5.2,18.6],[4.6,18.8],[4.35,19.4],[3.35,19.4],[3.1,18.8],[2.5,18.6]],-.8,-.1);for(const q of[-1,1])f.poly(K.c,[[3.85+q*1.85,y0],[3.85+q*2.75,y0],[3.85+q*2.6,15.3],[3.85+q*2.1,15.7],[3.85+q*1.85,16.6]],-.75,-.15);
+  f.box(K.h,3.8,3.9,19.4,21.4,-.5,-.4);f.box(K.h,3.4,4.3,20.5,20.6,-.5,-.4);for(const m of[2.98,4.72]){f.cil(K.h,m,-.45,.36,15.2,16,.2,8);f.box(K.h,m-.6,m+.6,16.15,16.27,-.52,-.38)}pinta(K,e1)}
+ /* hospital, alrededor de un patio */
+ {const K=juego(),f=new Fa(P(cp,0),u,o),W=L-cp,a=new Fa(P(L,0),w,ol.map(v=>-v)),xs=[4.1,17.9,23.4],xp=11;nave(K,cp,L,0,7.4,H,1.9,true,0,-.5);nave(K,28.4,L,7.4,19.1,H,1.9,false,0,-.5);nave(K,20,28.4,7.4,15.6,H-.8,1.8,false);nave(K,cp,28.4,15.6,22,H-.8,1.7,true);
+  cornisa(K,f,0,W+.3);cornisa(K,a,-.3,19.1);f.box(K.c,0,W,6.45,6.65,0,.09);zoc(K,f,0,xp-2);zoc(K,f,xp+2,W);zoc(K,a,0,19.1);portal(K,f,xp,0);xs.forEach(x=>{baja(K,f,x);balcon(K,f,x)});balcon(K,f,xp);
+  f.poly(K.g,[[7,7.6],[7.45,7.2],[7.9,7.6],[7.9,8.7],[7,8.7]],0,.16);for(const d of[4,9.6,15]){baja(K,a,d);balcon(K,a,d)}
+  for(const[p,d,n,x]of[[P(cp+.02,7.4),u,w,[2,5,8]],[P(cp+.02,15.6),u,w.map(v=>-v),[2,5,8]]]){const b=new Fa(p,d,n);x.forEach(q=>{b.poly(K.z,b.arco(q,.85,0,3.4),0,.06);b.vano(K.g,K.z,q,.45,7.6,9.4,.14,.08,1)})}pinta(K,e2)}}
 /* ---------- manzana del reloj, hoy ----------
    casa de la esquina, alas del ayuntamiento y casas de la calle Caridad: planta de la ortofoto, fachadas según fotos actuales.
    e: esquina de la plaza con Caridad; u: hacia la puerta de Gracia; v: Caridad abajo; ay: [principio, fin] del ayuntamiento; fin: [puerta de Gracia, puerta de los Ángeles] */
@@ -181,4 +209,4 @@ function manzana(e,u,v,ay,fin,s,A=15.4){const{K,cara,cuerpo,casa,fin:cierra}=Obr
   /* calle Caridad: casas encaladas de dos y tres plantas, sin huecos entre ellas */
   const T=fin[1]-Bq,cas=[[9.4,13.6,0],[7.4,11.2,1],[9.8,14.2,2],[7.2,11.6,3],[8.2,12.8,4]],su=cas.reduce((a,q)=>a+q[0],0);let x=Bq;cas.forEach(([w0,H,i])=>{const w=w0*T/su;casa(add(e,v,x+w/2),v,U[1],w,11.4,H,i);x+=w})}
  cierra()}
-return{Obra,manzana,calvario,ayuntamiento,santaMaria,magdalena,sanJuan,sanFrancisco,fuente}};
+return{Obra,manzana,misericordia,calvario,ayuntamiento,santaMaria,magdalena,sanJuan,sanFrancisco,fuente}};
