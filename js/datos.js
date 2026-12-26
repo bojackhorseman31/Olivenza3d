@@ -84,7 +84,7 @@ ST.forEach((s,i)=>s.a=s.a||[i]);const N=ST.length-1,live=S=>ST[cur].a.some(k=>S.
 const CASAS=['Una sola planta, muros de tapia sobre base de piedra y muy pocos huecos. La mayoría lleva teja y alguna, paja. En las más sencillas el humo sale por un hueco del tejado, sin chimenea. El modelo viene de excavaciones del sur de Portugal del siglo XII.',
 'Hileras de solares estrechos con huerto detrás. Conviven las casas térreas y las de «sobrado», con un piso más. Es el modelo de Santarém hacia 1474; las chimeneas de piedra son una suposición.',
 'Fachadas encaladas en hilera, zócalo de color, rejas y grandes chimeneas de tipo alentejano, como las que aún se ven en las casas bajas junto a la muralla. Algunas casas del centro tienen dos plantas y balcones.',
-'Casas blancas de una a tres plantas, con azoteas, garajes y coches. La altura y la forma de cada una son ilustrativas.'];
+'Casas blancas de una a tres plantas, con azoteas y garajes. La altura y la forma de cada una son ilustrativas.'];
 let cur=0;
 /* la hoja se abre y se cierra; en pantalla ancha empieza abierta */
 const abre=v=>{$('pie').classList.toggle('abierta',v);$('bAbre').setAttribute('aria-expanded',v);$('bAbre').title=v?'Cerrar el texto':'Leer sobre esta época'};
