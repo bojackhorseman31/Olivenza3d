@@ -328,6 +328,24 @@ const RV=reja(14),casaCerca=(p,r)=>RV.cerca(p,9+r,o=>{const d=sub(p,o.c);return 
  const mr=l=>{const m=new THREE.MeshPhongMaterial({map:tex(l),normalMap:tex(relieve(l,2.2),false),specular:0,shininess:1,side:THREE.DoubleSide});m.onBeforeCompile=parche(1,1);m.customProgramCacheKey=()=>'k';return m},mt=mr(tj),mp=mr(paja);
  const wc=[['#ffffff','#f1dcc2','#ffe9cc','#e3cdb0'],['#ffffff','#f4e2c4','#fff2dc','#e8d2ae'],['#ffffff','#fffaf0','#fdf3df','#ffffff'],['#ffffff','#fbe6c6','#f3f0ea','#ffe9dc','#ffffff']],TB=['#f1c9b4','#e4b59d','#f8d8c6','#dba993','#ecc0a9'],tc=[.93,.95,.98,1].map(k=>TB.map(c=>'#'+new THREE.Color(c).multiplyScalar(k).getHexString()));
  const centro=o=>Math.max(0,1-len(sub(o.c,plz[0]))/420),elige=[o=>o.s<.36?0:o.s<.58?1:o.s<.8?2:3,o=>o.row>1?(o.s<.5?0:2):o.s<.22+.3*centro(o)?1:o.s<.4+.4*centro(o)?3:o.s<.75?0:2,o=>o.row>1?(o.s<.6?0:2):o.s<.12+.3*centro(o)?1:o.s<.18+.42*centro(o)?3:o.s<.72?0:2,o=>o.s<.34?1:o.s<.5?3:o.s<.58+.2*centro(o)?2:0];
+ /* casa de tres alturas con cornisa y recercados: cuerpo alto a la calle y otro más bajo detrás */
+ {const o=VIV.find(o=>!o.campo&&len(sub(o.c,[88.7,-307.6]))<.8);if(o){o.no=(o.no||[]).concat(9);
+  const a=o.w/2,H=12.5,b=o.d/2,b2=-b-4.2,h2=8.6,R=1.7,y=v=>v/VX,c=new G(),t=new G(),L=[],MA_='#a8908c',HI='#3b3d42',PE='#c9c3b6',
+   caja=(x0,x1,y0,y1,k,col)=>L.push(['b',col,[(x1-x0)*o.w,y((y1-y0)*H),k],[(x0+x1)/2*o.w,y((y0+y1)/2*H),b+k/2-.02]]),
+   reja=(x0,x1,y0,y1,k,n)=>{for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;caja(x-.003,x+.003,y0,y1,k,HI)}for(const q of[y0,y1-.006])caja(x0,x1,q,q+.006,k+.01,HI)},
+   marco=(x0,x1,y0,y1,p,suelo)=>{const m=.022;caja(x0-m,x1+m,y0-(suelo?0:.016),y1+.016,.07,MA_);caja(x0,x1,y0,y1,.09,'#38454f');if(p)caja(x0+.004,x1-.004,y1-(y1-y0)*p,y1,.11,PE)},
+   tejado=(z0,z1,h,r)=>{const m=(z0+z1)/2,A=a+.06;t.q([-A,y(h),z1],[A,y(h),z1],[A,y(h+r),m],[-A,y(h+r),m]);t.q([A,y(h),z0],[-A,y(h),z0],[-A,y(h+r),m],[A,y(h+r),m]);for(const q of[-a,a])c.t([q,y(h),z1],[q,y(h),z0],[q,y(h+r-.08),m])};
+  c.prism([[-a,-b],[a,-b],[a,b],[-a,b]],0,y(H));tejado(-b-.2,b-.1,H+.02,R);c.prism([[-a,b2],[a,b2],[a,-b],[-a,-b]],0,y(h2));tejado(b2-.2,-b+4,h2+.02,1.5);
+  caja(-.505,.505,.972,.99,.2,MA_);caja(-.51,.51,.99,1.004,.3,MA_);caja(-.5,.5,.326,.34,.09,MA_);
+  for(const[x0,x1]of[[-.5,-.083],[.083,.5]])caja(x0,x1,0,.08,.05,'#cfcac4');
+  
+  marco(-.061,.061,0,.245,0,1);reja(-.057,.057,.004,.24,.12,6);for(const m of[-.276,.276]){marco(m-.0685,m+.0685,.03,.225,0);reja(m-.0765,m+.0765,.02,.235,.3,7);caja(m-.1015,m+.1015,.247,.262,.2,MA_);caja(m-.0665,m+.0665,.262,.272,.14,MA_)}
+  for(const[x0,x1]of[[-.327,-.225],[.225,.327]]){marco(x0,x1,.358,.585,.42,1);caja(x0-.045,x1+.045,.338,.354,.62,MA_);const p0=x0-.04,p1=x1+.04,y0=.354,y1=.452;for(let i=0;i<=9;i++){const x=(p0+(p1-p0)*i/9)*o.w;L.push(['b',HI,[.035,y((y1-y0)*H),.035],[x,y((y0+y1)/2*H),b+.55]])}
+   L.push(['b',HI,[(p1-p0)*o.w,y(.09),.06],[(p0+p1)/2*o.w,y(y1*H),b+.55]]);for(const q of[p0,p1]){L.push(['b',HI,[.05,y(.09),.56],[q*o.w,y(y1*H),b+.28]]);for(const z of[.15,.35])L.push(['b',HI,[.035,y((y1-y0)*H),.035],[q*o.w,y((y0+y1)/2*H),b+z]])}
+   marco(x0,x1,.74,.915,.45);reja(x0,x1,.74,.915,.13,5)}
+  L.push(['b','#f1ece1',[.7,y(2.1),.6],[a-1.2,y(H+1.5),-1.6]],['b',MA_,[.86,y(.16),.76],[a-1.2,y(H+2.6),-1.6]]);
+  const gt=t.geo(),uv=gt.attributes.uv.array;for(let i=0;i<uv.length;i++)uv[i]/=9;inst(gt,mt,[{x:o.c[0],z:o.c[1],r:o.r,e:1,c:tc[3][3]}],[9],'house');
+  for(const[g,m,cast]of[[c,mk({p:'cal',size:12,rel:.5,base:.8,emissive:lin('#6b6455')}),true],[pieza(L),MV,false]]){const x=new THREE.Mesh(g.geo?g.geo():g,m);x.position.set(o.c[0],0,o.c[1]);x.rotation.y=o.r;el(x,null,[9],{cast})}}}
  EP.forEach((et,e)=>{const tf=tex(atlasEpoca(e));tf.wrapS=tf.wrapT=THREE.ClampToEdgeWrapping;const mf=new THREE.MeshPhongMaterial({map:tf,specular:0,shininess:1,side:THREE.DoubleSide});mf.onBeforeCompile=parche(.68,2.4);mf.customProgramCacheKey=()=>'k';const G4=[0,1,2,3].map(v=>vivienda(e,v)),G4_=G4,GL4=movil&&e===3?[0,1,2,3].map(v=>vivienda(e,v,1)):G4,gr={};
   VIV.forEach((o,i)=>{const s=et.filter(k=>k>=o.k&&!(o.no&&o.no.includes(k)));if(!s.length||e===3&&o.row===3&&o.t<.4)return;const v=elige[e](o),q=s.join();((gr[q+(o.bar&&!o.nu?'b':'')]=gr[q+(o.bar&&!o.nu?'b':'')]||{s,b:o.bar&&!o.nu,A:[[],[],[],[]]}).A[v]).push({x:o.c[0],z:o.c[1],r:o.r,w:o.w/8,d:o.d/10,h:.92+o.t*.2,i});if(i%(e===3?190:e===0?38:58)===e*5+2){const G5=G4[v],H=G5.hu,sn=Math.sin(o.r),cn=Math.cos(o.r),x=H[0]*o.w/8,z=H[2]*o.d/10;chim.push({p:[o.c[0]+x*cn+z*sn,H[1]*(.92+o.t*.2)*VX,o.c[1]-x*sn+z*cn],s,z:e===2?1.15:.9})}});
   for(const q in gr)gr[q].A.forEach((A,v)=>{const G4=gr[q].b?GL4:G4_;inst(G4[v].m,mf,A.map(o=>({...o,c:wc[e][o.i*7%wc[e].length]})),gr[q].s,'house',{cast:!(movil&&gr[q].b)});if(G4[v].r)inst(G4[v].r,G4[v].paja?mp:mt,A.map(o=>({...o,c:G4[v].paja?'#ffffff':tc[e][o.i*5%tc[e].length]})),gr[q].s,'house',{cast:!(movil&&gr[q].b)})})});
