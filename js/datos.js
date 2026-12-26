@@ -77,9 +77,9 @@ const FW=smooth(FER.map(W),true,60).slice(0,-1),MW=smooth(MAN.map(W),false,52),M
 const HA={d:area(DW)/1e4,f:area(FW)/1e4,m:area(MCL)/1e4,a:area(MAG)/1e4};
 window.__m={HA,per:per(MAG),perD:per(DW),DW,HW};
 /* ---------- panel ---------- */
-$('ticks').innerHTML=ST.map((s,i)=>`<span style="left:calc(8px + (100% - 16px)*${i/(ST.length-1)})">${s.k}</span>`).join('');
+const ticks=()=>$('ticks').innerHTML=ST.map((s,i)=>`<span style="left:calc(8px + (100% - 16px)*${i/(ST.length-1)})">${TR(s.k)}</span>`).join('');ticks();
 const NAMES=[['d','Don Dinis',1],['f','Fernandina',3],['m','Manuelina',5],['a','Abaluartada',6]];
-const nf=n=>n.toLocaleString('es',{maximumFractionDigits:n<10?1:0});
+const nf=n=>n.toLocaleString(LANG,{maximumFractionDigits:n<10?1:0});
 ST.forEach((s,i)=>s.a=s.a||[i]);const N=ST.length-1,live=S=>ST[cur].a.some(k=>S.has?S.has(k):S.includes(k));
 const CASAS=['Una sola planta, muros de tapia sobre base de piedra y muy pocos huecos. La mayoría lleva teja y alguna, paja. En las más sencillas el humo sale por un hueco del tejado, sin chimenea. El modelo viene de excavaciones del sur de Portugal del siglo XII.',
 'Hileras de solares estrechos con huerto detrás. Conviven las casas térreas y las de «sobrado», con un piso más. Es el modelo de Santarém hacia 1474; las chimeneas de piedra son una suposición.',
@@ -87,9 +87,9 @@ const CASAS=['Una sola planta, muros de tapia sobre base de piedra y muy pocos h
 'Casas blancas de una a tres plantas, con azoteas y garajes. La altura y la forma de cada una son ilustrativas.'];
 let cur=0;
 /* la hoja se abre y se cierra; empieza siempre plegada */
-const abre=v=>{$('pie').classList.toggle('abierta',v);$('bAbre').setAttribute('aria-expanded',v);$('bAbre').title=v?'Cerrar el texto':'Leer sobre esta época'};
+const abre=v=>{$('pie').classList.toggle('abierta',v);$('bAbre').setAttribute('aria-expanded',v);$('bAbre').title=TR(v?'Cerrar el texto':'Leer sobre esta época')};
 $('bAbre').onclick=()=>abre(!$('pie').classList.contains('abierta'));abre(false);
-function panel(){const s=ST[cur];if($('year').textContent&&!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const i of['year','title','side'])$(i).animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'});$('year').textContent=s.y;$('title').textContent=s.n;$('text').innerHTML=s.t.map(p=>`<p>${p}</p>`).join('')+`<p><b>Las casas.</b> ${CASAS[s.a[0]<3?0:s.a[0]<6?1:s.a[0]<9?2:3]}</p>`;
+function panel(){const s=epoca(cur);if($('year').textContent&&!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const i of['year','title','side'])$(i).animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'});$('year').textContent=s.y;$('title').textContent=s.n;$('text').innerHTML=s.t.map(p=>`<p>${p}</p>`).join('')+`<p><b>${TR('Las casas.')}</b> ${casas(s.a[0]<3?0:s.a[0]<6?1:s.a[0]<9?2:3)}</p>`;
  $('facts').innerHTML=s.f.map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('');$('cert').innerHTML=s.c;
- $('bars').innerHTML=NAMES.map(([k,n,i])=>`<div class="${cur<i?'off':''}"><span>${n}</span><i style="--c:${COL[k]};width:${HA[k]/HA.a*100}%"></i><span>${k==='f'||k==='m'?'≈ ':''}${nf(HA[k])} ha</span></div>`).join('');
+ $('bars').innerHTML=NAMES.map(([k,n,i])=>`<div class="${cur<i?'off':''}"><span>${TR(n)}</span><i style="--c:${COL[k]};width:${HA[k]/HA.a*100}%"></i><span>${k==='f'||k==='m'?'≈ ':''}${nf(HA[k])} ha</span></div>`).join('');
  [...$('ticks').children].forEach((e,i)=>{e.classList.toggle('on',i===cur);e.classList.toggle('ya',i<cur);e.classList.toggle('min',i!==cur&&(Math.abs(i-cur)<3||![0,3,6,10].includes(i)))});$('track').style.setProperty('--p',cur/(ST.length-1));$('stage').value=cur;$('stage').setAttribute('aria-valuetext',s.y+', '+s.n);$('bPrev').disabled=!cur;$('bNext').disabled=cur===N;$('side').scrollTop=0}

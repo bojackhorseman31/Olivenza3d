@@ -1,7 +1,7 @@
 /* Mapa: terreno pintado, murallas, caserío, vida y cámara. */
-if(!window.THREE){$('wait').textContent='No se ha podido cargar el visor 3D. Los textos de cada etapa siguen disponibles.';panel()}
+if(!window.THREE){$('wait').textContent=TR('No se ha podido cargar el visor 3D. Los textos de cada etapa siguen disponibles.');panel()}
 else{
-let dirty=1,house=true,ren;try{ren=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){$('wait').textContent='Este navegador no permite gráficos 3D. Los textos de cada etapa siguen disponibles.'}
+let dirty=1,house=true,ren;try{ren=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){$('wait').textContent=TR('Este navegador no permite gráficos 3D. Los textos de cada etapa siguen disponibles.')}
 const movil=Math.min(innerWidth,innerHeight)<700,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* la intensidad de la sombra del sol se regula con shadow.radius, que este tipo de sombra no usa */
 {const C=THREE.ShaderChunk,k='lights_fragment_begin';C[k]=C[k].replace(/getShadow\( directionalShadowMap\[ i \]([^;]*?)\) : 1\.0;/,'mix( 1.0, getShadow( directionalShadowMap[ i ]$1), clamp( directionalLightShadow.shadowRadius, 0.0, 1.0 ) ) : 1.0;')}
@@ -480,16 +480,18 @@ const TG=[
 [FSJ,9,'Fuerte de San Juan',[8],'a','Obra aislada ante la puerta de San Francisco. En 1801 estaba casi arruinada. Situación aproximada.',9],
 ...B.map((b,i)=>[bc(i),i===2?14:10,BN[i],[6,7,8,9],'a',BI[i],i===8||i===2||i===5?7:6]),
 ...ROTULOS(STREETS)
-].map(([p,h,n,s,c,i,pr,az])=>{const e=document.createElement('button');e.innerHTML='<span></span>';if(az){e.innerHTML=PLACA(az);e.dataset.az='';e.setAttribute('aria-label',n+', '+az.a.replace('|',' '))}else e.firstChild.textContent=n;e.style.setProperty('--c',COL[c]);e.setAttribute('aria-pressed','false');e.onclick=()=>note(e,n,i,az);$('tags').append(e);return{az,v:new THREE.Vector3(p[0],h*VX,p[1]),s,e,pr,w:0,on:undefined}}).sort((a,b)=>b.pr-a.pr);
+].map(([p,h,n,s,c,i,pr,az])=>{const e=document.createElement('button');e.innerHTML='<span></span>';if(az){e.innerHTML=PLACA(az);e.dataset.az='';e.setAttribute('aria-label',n+', '+az.a.replace('|',' '))}else e.firstChild.textContent=lugar(n)[0];e.style.setProperty('--c',COL[c]);e.setAttribute('aria-pressed','false');e.onclick=()=>note(e,n,i,az);$('tags').append(e);return{az,n,v:new THREE.Vector3(p[0],h*VX,p[1]),s,e,pr,w:0,on:undefined}}).sort((a,b)=>b.pr-a.pr);
 
 const pagina=k=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(FOTO[k][3]);
 let act=null,fts=[];function note(e,n,i,az){act&&act.setAttribute('aria-pressed','false');if(!e||act===e){act=null;$('note').hidden=true;dirty=1;return}act=e;e.setAttribute('aria-pressed','true');
- const N0=$('note'),[w0,...im]=FICHA[n]||['oli'];fts=ST[cur].a.includes(9)?im.reverse():im;N0.querySelector('h3').textContent=n;N0.querySelector('p').textContent=i;$('nWeb').href=WEB[w0][0];$('nWeb').textContent='Leer más en '+WEB[w0][1];
- $('nFoto').hidden=!fts.length;$('nPlaca').hidden=!az||!!fts.length;if(az)$('nPlaca').innerHTML=PLACA(az);N0.classList.toggle('sin',!fts.length&&!az);if(fts.length){const F=FOTO[fts[0]];$('nFoto').firstElementChild.src='fotos/'+fts[0]+'.jpg';$('nFoto').setAttribute('aria-label','Ampliar: '+F[0]);$('nPie').textContent=F[0]+'. '+F[1]+', '+F[2]}else $('nPie').textContent=az?'Placa dibujada a partir de las reales.':'Sin foto libre de este lugar.';
+ const N0=$('note'),[w0,...im]=FICHA[n]||['oli'];fts=ST[cur].a.includes(9)?im.reverse():im;N0.querySelector('h3').textContent=lugar(n,i)[0];N0.querySelector('p').textContent=lugar(n,i)[1];$('nWeb').href=enlace(w0)[0];$('nWeb').textContent=TR('Leer más en ')+enlace(w0)[1];
+ $('nFoto').hidden=!fts.length;$('nPlaca').hidden=!az||!!fts.length;if(az)$('nPlaca').innerHTML=PLACA(az);N0.classList.toggle('sin',!fts.length&&!az);if(fts.length){const F=FOTO[fts[0]];$('nFoto').firstElementChild.src='fotos/'+fts[0]+'.jpg';$('nFoto').setAttribute('aria-label',TR('Ampliar: ')+pieFoto(fts[0]));$('nPie').textContent=pieFoto(fts[0])+'. '+TR(F[1])+', '+TR(F[2])}else $('nPie').textContent=TR(az?'Placa dibujada a partir de las reales.':'Sin foto libre de este lugar.');
  N0.hidden=false;N0.scrollTop=0;dirty=1}
-$('nFoto').onclick=()=>{$('fotos').replaceChildren(...fts.map(k=>{const F=FOTO[k],f=document.createElement('figure'),m=new Image(),c=document.createElement('figcaption'),a=document.createElement('a');m.src='fotos/'+k+'.jpg';m.alt=F[0];a.href=pagina(k);a.target='_blank';a.rel='noopener';a.textContent='Wikimedia Commons';c.append(F[0]+'. '+F[1]+', '+F[2]+'. ',a);f.append(m,c);return f}));$('foto').showModal()};
+$('nFoto').onclick=()=>{$('fotos').replaceChildren(...fts.map(k=>{const F=FOTO[k],f=document.createElement('figure'),m=new Image(),c=document.createElement('figcaption'),a=document.createElement('a');m.src='fotos/'+k+'.jpg';m.alt=pieFoto(k);a.href=pagina(k);a.target='_blank';a.rel='noopener';a.textContent='Wikimedia Commons';c.append(pieFoto(k)+'. '+TR(F[1])+', '+TR(F[2])+'. ',a);f.append(m,c);return f}));$('foto').showModal()};
 $('bFoto').onclick=()=>$('foto').close();$('foto').onclick=e=>{if(e.target===$('foto'))$('foto').close()};
 $('bClose').onclick=()=>note();
+/* al cambiar de idioma se rehacen los nombres, que cambian de ancho, y la ficha abierta */
+addEventListener('idioma',()=>{TG.forEach(t=>{if(!t.az)t.e.firstChild.textContent=lugar(t.n)[0];t.w=0;t.on=0;t.e.className='';t.e.style.width=''});if(act){const e=act;note();e.click()}$('bPlay').setAttribute('aria-label',TR(tm?'Pausar':'Reproducir'));dirty=1});
 /* ---------- cámara ---------- */
 const c={x:0,z:0,r:900,a:.5,p:.9},g={...c};let tags=false,top_=false,w=1,h=1;
 /* vuelo: f es el ojo; a = rumbo, p = 0 mira al suelo y π/2 al horizonte */
@@ -539,7 +541,7 @@ const CIU=[190,190,200,290,290,350,450,460,470,480,680];
 const lejosDe=(x,y,z)=>{const[cx,cz]=W(ST[cur].cam),d=Math.hypot(x-cx,z-cz),k=cl((d-CIU[cur]*.8)/(CIU[cur]*.5),0,1);return{d,k:k*k*(3-2*k),a:Math.atan2(x-cx,z-cz),p:cl(Math.atan2(d,y),.6,1.34)}};
 const giro=(de,a)=>de+Math.atan2(Math.sin(a-de),Math.cos(a-de));
 encara=()=>{const o=ojo(g);Object.assign(meta,{x:o.x,y:o.y,z:o.z,a:giro(f.a,o.a),p:o.p,t:0})};
-const pinta_=()=>{const v=modo==='vuelo'&&!(meta&&meta.fin);$('bFly').setAttribute('aria-pressed',v);const t=v?'Volver a la vista general':'Volar sobre la ciudad';$('bFly').title=t;$('bFly').setAttribute('aria-label',t);$('bTop').setAttribute('aria-pressed',top_)};
+const pinta_=()=>{const v=modo==='vuelo'&&!(meta&&meta.fin);$('bFly').setAttribute('aria-pressed',v);const t=TR(v?'Volver a la vista general':'Volar sobre la ciudad');$('bFly').title=t;$('bFly').setAttribute('aria-label',t);$('bTop').setAttribute('aria-pressed',top_)};addEventListener('idioma',pinta_);
 const volar=()=>{if(modo==='orb'){Object.assign(f,ojo(c),{vx:0,vy:0,vz:0,va:0,vp:0,rol:0});modo='vuelo'}meta=null;f.qa=f.qp=0;f.mira=1;top_=false;pinta_();pista(0);dirty=1};
 /* la vuelta al encuadre general (fin) no se recorta: desde 1642 ese punto queda a más de 930 m */
 const irA=o=>{const x=o.fin?o.x:cl(o.x,-930,930),z=o.fin?o.z:cl(o.z,-930,930);meta={x,z,y:o.fin?o.y:cl(o.y,suelo(x,z),1500),a:giro(f.a,o.a),p:o.p,T:o.T||1.2,t:0,fin:o.fin};if(red){Object.assign(f,{x:meta.x,y:meta.y,z:meta.z,a:meta.a,p:meta.p});if(o.fin)llega();else meta=null}pinta_();dirty=1};
@@ -619,8 +621,8 @@ document.fonts&&document.fonts.ready.then(()=>{TG.forEach(t=>{t.w=0;t.on=0;t.e.c
 requestAnimationFrame(loop);if(run)setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>OB.prepara(ren,camr)),2600)}
 /* ---------- línea de tiempo ---------- */
 let tm=0;const PLAY='<path d="M5 2l13 8-13 8z"/>',PAUSE='<path d="M4 2h4v16H4zM12 2h4v16h-4z"/>';
-function stop(){clearInterval(tm);tm=0;$('bPlay').firstElementChild.innerHTML=PLAY;$('bPlay').setAttribute('aria-label','Reproducir')}
-$('bPlay').onclick=()=>{if(tm)return stop();$('bPlay').firstElementChild.innerHTML=PAUSE;$('bPlay').setAttribute('aria-label','Pausar');let espera=0;const pausa=()=>OB&&OB.on?OB.T*1000+2600:5200,sigue=()=>{/* en un aparato lento la obra dura más que el reloj: se espera a que termine */if(OB&&OB.on){espera=1;tm=setTimeout(sigue,300);return}if(espera){espera=0;tm=setTimeout(sigue,2600);return}if(cur>=N)return stop();go(cur+1);if(cur===N)return stop();tm=setTimeout(sigue,pausa())};go(cur===N?0:cur+1);tm=setTimeout(sigue,pausa())};
+function stop(){clearInterval(tm);tm=0;$('bPlay').firstElementChild.innerHTML=PLAY;$('bPlay').setAttribute('aria-label',TR('Reproducir'))}
+$('bPlay').onclick=()=>{if(tm)return stop();$('bPlay').firstElementChild.innerHTML=PAUSE;$('bPlay').setAttribute('aria-label',TR('Pausar'));let espera=0;const pausa=()=>OB&&OB.on?OB.T*1000+2600:5200,sigue=()=>{/* en un aparato lento la obra dura más que el reloj: se espera a que termine */if(OB&&OB.on){espera=1;tm=setTimeout(sigue,300);return}if(espera){espera=0;tm=setTimeout(sigue,2600);return}if(cur>=N)return stop();go(cur+1);if(cur===N)return stop();tm=setTimeout(sigue,pausa())};go(cur===N?0:cur+1);tm=setTimeout(sigue,pausa())};
 $('stage').oninput=e=>{stop();go(+e.target.value)};$('bPrev').onclick=()=>{stop();go(cur-1)};$('bNext').onclick=()=>{stop();go(cur+1)};
 go(0);Object.assign(c,g,{r:g.r*1.3,a:g.a+.35});
 }

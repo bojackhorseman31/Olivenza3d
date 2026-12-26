@@ -24,12 +24,17 @@ A los pocos minutos estará en `https://bojackhorseman31.github.io/Olivenza3d/`.
 - **Arrastrar**: mirar alrededor. **Pellizcar** o usar la rueda: acercarse y alejarse.
 - **Línea de tiempo**: elige la época o reprodúcelas seguidas.
 - Los nombres aparecen al acercarse. Al tocarlos se abre una ficha con foto y enlace.
+- **Banderita**: cambia entre español, portugués e inglés. La página recuerda la elección.
+
+Para enlazar directamente a un idioma, añade `#pt` o `#en` al final de la dirección.
 
 ## Archivos
 
 | Archivo | Contenido |
 |---|---|
-| `index.html` | Interfaz, estilos, textos de método y bibliografía |
+| `index.html` | Interfaz, estilos, textos de método y bibliografía en español |
+| `js/idiomas.js` | Selector de idioma y cambio de textos |
+| `js/textos-pt.js`, `js/textos-en.js` | Traducciones al portugués y al inglés |
 | `js/datos.js` | Épocas y sus textos, coordenadas de murallas, calles y barrios, línea de tiempo |
 | `js/fichas.js` | Fotos, créditos y enlaces de cada lugar |
 | `js/taller.js` | Texturas dibujadas por código y piezas básicas: muros, torres, casas |
@@ -43,6 +48,8 @@ A los pocos minutos estará en `https://bojackhorseman31.github.io/Olivenza3d/`.
 | `fotos/` | Fotos y grabados de las fichas |
 
 Los scripts comparten variables globales y deben cargarse en el orden de `index.html`.
+
+El texto de partida es el español. Si cambias una época, una ficha o un nombre, cambia también las dos traducciones: un nombre o un botón sin traducir sale en español.
 
 ## Qué es real y qué es ilustrativo
 
