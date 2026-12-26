@@ -150,4 +150,35 @@ function sanFrancisco(o,i,ig,s){cuartel(o,i,[0,2,3],8,2,s,M.cal,{zoc:caliza});cu
  el(c,M.cal,s);el(g,caliza,s);el(z,M.negro,s,{cast:false});el(r,M.teja,s);el(pu,puerta,s,{cast:false})}
 /* brocal con agua en el centro del patio */
 const fuente=(c,s)=>{const g=new G(),a=new G();g.cyl(c,2.3,0,.55,14);g.cyl(c,.4,.5,1.5,8,.25);g.cyl(c,.95,1.5,1.7,10);a.cyl(c,1.95,.5,.58,14);el(g,caliza,s,{cast:false});el(a,M.negro,s,{cast:false})};
-return{calvario,ayuntamiento,santaMaria,magdalena,sanJuan,sanFrancisco,fuente}};
+/* ---------- manzana del reloj, hoy ----------
+   casa de la esquina, alas del ayuntamiento y casas de la calle Caridad: planta de la ortofoto, fachadas según fotos actuales.
+   e: esquina de la plaza con Caridad; u: hacia la puerta de Gracia; v: Caridad abajo; ay: [principio, fin] del ayuntamiento; fin: [puerta de Gracia, puerta de los Ángeles] */
+function Obra(s){const K={c:new G(),g:new G(),z:new G(),pu:new G(),h:new G(),t:new G(),zo:new G(),cr:new G()};
+ const ANZ={b(f,x,y,a=.6,al=2.45){f.vano(K.g,K.z,x,a,y,y+al,.2,.13,1);f.box(K.h,x-a-.45,x+a+.45,y-.42,y-.28,0,.75);for(let q=-a-.4;q<=a+.41;q+=.25)f.box(K.h,x+q-.025,x+q+.025,y-.28,y+.72,.68,.73);f.box(K.h,x-a-.45,x+a+.45,y+.72,y+.8,.66,.75);for(const q of[-1,1])f.box(K.h,x+q*(a+.42)-.03,x+q*(a+.42)+.03,y+.72,y+.8,0,.7)},
+  v(f,x,y,a=.55,al=1.05){f.vano(K.g,K.pu,x,a,y,y+al,.2,.13,1)},r(f,x,y,a=.55,al=1.7){f.vano(K.g,K.z,x,a,y,y+al,.18,.13,1);for(let q=-2;q<3;q++)f.box(K.h,x+q*a*.4-.02,x+q*a*.4+.02,y,y+al,.16,.2)},
+  p(f,x,y,a=.95,al=2.5){f.poly(K.g,f.arco(x,a+.27,0,al),-.05,.12);f.poly(K.pu,f.arco(x,a,0,al),-.05,.17)},a(f,x,y,a=.55,al=1.5){f.vano(K.g,K.cr,x,a,y,y+al,.22,.13);f.aro(K.g,x,y+al+.1,a+.28,a+.5,.35,2.8,0,.24,8)},
+  o(f,x,y){f.aro(K.g,x,y,.4,.62,0,6.2832,-.02,.14,12);f.aro(K.cr,x,y,0,.4,0,6.2832,-.02,.1,12)},q(f,x,y){f.box(K.pu,x-1.05,x+1.05,0,2.9,-.05,.1);f.box(K.g,x-1.3,x-1.05,0,2.9,-.05,.14);f.box(K.g,x+1.05,x+1.3,0,2.9,-.05,.14);f.box(K.g,x-1.3,x+1.3,2.9,3.2,-.05,.16)}};
+ const cara=(p,dir,o,w,H,L,m={})=>{const f=new Fa(p,dir,o),w2=w/2;f.box(K.c,-w2,w2,H-.75,H-.4,0,.3);f.box(K.c,-w2,w2,H-.4,H,0,.52);f.box(K.g,-w2,-w2+.45,0,H-.75,0,.1);f.box(K.g,w2-.45,w2,0,H-.75,0,.1);if(m.im)f.box(K.c,-w2,w2,m.im,m.im+.2,0,.16);const pt=L.filter(l=>l[0]==='p'||l[0]==='q').map(l=>[l[1]-1.35,l[1]+1.35]).sort((a,b)=>a[0]-b[0]);let x=-w2;for(const[a,b]of[...pt,[w2,w2]]){if(a>x+.05)f.box(K.zo,x,a,0,m.zo||1.05,0,.08);x=b}L.forEach(l=>ANZ[l[0]](f,...l.slice(1)));return f};
+ /* cuerpo con tejado a dos aguas paralelo a la fachada; las medianeras quedan blancas */
+ const cuerpo=(p,dir,o,w,d,H,cam)=>{const f=new Fa(p,dir,o),w2=w/2,R=Math.min(2.6,d*.22);K.c.prism(sq(add(p,o,-d/2),dir,w,d),0,H/VX);K.t.q(f.X(-w2,H+.05,.6),f.X(w2,H+.05,.6),f.X(w2,H+R,-d/2),f.X(-w2,H+R,-d/2));K.t.q(f.X(w2,H+.05,-d-.3),f.X(-w2,H+.05,-d-.3),f.X(-w2,H+R,-d/2),f.X(w2,H+R,-d/2));for(const q of[-1,1])K.c.t(f.X(q*w2,H,0),f.X(q*w2,H,-d),f.X(q*w2,H+R-.1,-d/2));if(cam!==undefined){f.box(K.c,cam-.5,cam+.5,H+.3,H+R+1.5,-d/2-.4,-d/2+.4);f.box(K.t,cam-.62,cam+.62,H+R+1.5,H+R+1.68,-d/2-.52,-d/2+.52)}
+  const at=new Fa(add(p,o,-d),dir.map(q=>-q),o.map(q=>-q));for(let x=-w2+2;x<w2-1;x+=3.4){at.vano(K.c,K.z,x,.5,1.4,2.7,.05,.06,1);at.vano(K.c,K.z,x,.5,6,7.4,.05,.06,1)}};
+ /* casa encalada de dos o tres plantas; i cambia el orden de huecos */
+ const casa=(p,dir,o,w,d,H,i)=>{const n=w>8.6?3:2,X=j=>-w/2+(j+.5)*w/n,l=[];for(let j=0;j<n;j++){l.push(j===i%n?[i%2?'q':'p',X(j)]:['r',X(j),1.35]);l.push(['b',X(j),5.6,.58,2.35]);if(H>12.5)l.push(i%5===2?['b',X(j),9.6,.5,2]:['v',X(j),10,.5,1])}cuerpo(p,dir,o,w,d,H,w/2-1.4);cara(p,dir,o,w,H,l,{im:i%2?0:4.5});if(i%5===2){const f=new Fa(p,dir,o);for(let q=-w/2+.6;q<w/2;q+=(w-1.2)/4)f.box(K.c,q-.28,q+.28,H,H+1.15,-.1,.3);f.box(K.c,-w/2,w/2,H+.25,H+.75,0,.2)}},
+ /* hilera pegada: de p a lo largo de dir, L metros; fondo fijo o según la distancia al muro; cabos: testeros con ventanas */
+ hilera=(p,dir,o,L,fondo,i0,cabos=[])=>{const AN=[8.8,7.4,10,7.2,8.4,9.4,7],AL=[13.4,10.9,14.1,11.6,12.8,10.6,13.8,11.2],w=[];let t=0;for(let i=0;t<L-3.6;i++){w.push(AN[(i*3+i0)%7]);t+=w[w.length-1]}let x=0;w.forEach((q,i)=>{const a=q*L/t,d=typeof fondo==='function'?fondo(x+a/2):fondo,H=AL[(i*3+i0)%8],P=add(p,dir,x+a/2);casa(P,dir,o,a,d,H,i+i0);
+   [[0,-1],[w.length-1,1]].forEach(([e,g])=>{if(i!==e||!cabos.includes(g))return;const f=[add(add(P,dir,g*a/2),o,-d/2),o,dir.map(v=>v*g),d,H];cara(...f,d>7?[['r',-d/4,1.35],['r',d/4,1.35],['b',-d/4,5.6],['b',d/4,5.6]]:[['r',0,1.35],['b',0,5.6]])});x+=a})},
+ fin=()=>{el(K.c,M.cal,s);el(K.g,mk({p:'cal',size:9,rel:1.4,c:'#e9d6ae'}),s,{cast:false});el(K.z,M.negro,s,{cast:false});el(K.pu,puerta,s,{cast:false});el(K.cr,mk({p:'cal',size:12,rel:.4,c:'#8d918f'}),s,{cast:false});el(K.h,mk({p:'madera',size:6,rel:.4,c:'#3a3c40'}),s,{cast:false});el(K.t,M.teja,s);el(K.zo,zocalo,s,{cast:false})};
+ return{K,cara,cuerpo,casa,hilera,fin}}
+function manzana(e,u,v,ay,fin,s,A=15.4){const{K,cara,cuerpo,casa,fin:cierra}=Obra(s),ou=right(u).map(q=>-q),ov=right(v),U=[ou,ov].map((o,i)=>{const w=i?u:v;return o[0]*w[0]+o[1]*w[1]>0?o.map(q=>-q):o});
+ /* esquina: tres alturas y tejado a cuatro aguas, del que sale la torre */
+ {const Bq=16.2,H=14.8,c=[e,add(e,u,A),add(add(e,u,A),v,Bq),add(e,v,Bq)],V=(q,y)=>[q[0],y/VX,q[1]],al=off(c,.6,true),am=off(c,-.6,true),L=len(sub(al[0],al[2]))>len(sub(am[0],am[2]))?al:am,m=mid(c[0],c[2]);K.c.prism(c,0,H/VX);L.forEach((q,i)=>K.t.t(V(q,H+.05),V(L[(i+1)%4],H+.05),V(m,H+3.1)));
+  cara(add(e,u,A/2),u,U[0],A,H,[['p',-4.4],['p',.9],['r',5.2,1.5],['a',-1.8,6.1,.6,1.8],['v',-4.6,11],['v',1.4,11],['v',5.4,11]],{zo:1.3});
+  cara(add(e,v,Bq/2),v,U[1],Bq,H,[['a',-5.3,1.7,.62,1.6],['o',-2.6,3.6],['p',.2],['p',5],['a',-5.3,6.3,.6,1.8],['o',-2.4,8.4],['b',.3,6.2],['a',5,6.3,.55,1.7],['v',-5.3,11.2],['v',.3,11.2],['v',5,11.2]],{zo:1.5});
+  /* alas del ayuntamiento, con el mismo orden de balcones */
+  [[A,ay[0]],[ay[1],fin[0]]].forEach(([a,b],k)=>{const w=b-a;if(w<2)return;const p=add(e,u,(a+b)/2),n=Math.max(1,Math.round(w/3.3)),X=i=>-w/2+(i+.5)*w/n,l=[];for(let i=0;i<n;i++){l.push(['b',X(i),6.2,.6,2.5],['v',X(i),10.7,.42,.85]);l.push(k?(i===n-1?['p',X(i)]:['r',X(i),1.6]):(i?['r',X(i),1.6]:['p',X(i)]))}cuerpo(p,u,U[0],w,10.2,13.4);cara(p,u,U[0],w,13.4,l,{zo:1.35})});
+  /* crujía trasera del ayuntamiento, sobre la línea del muro */
+  {const w=fin[0]-ay[0]+7,p=add(add(e,u,fin[0]-w/2),U[0],-10);cuerpo(p,u,U[0],w,6.4,10.6)}
+  /* calle Caridad: casas encaladas de dos y tres plantas, sin huecos entre ellas */
+  const T=fin[1]-Bq,cas=[[9.4,13.6,0],[7.4,11.2,1],[9.8,14.2,2],[7.2,11.6,3],[8.2,12.8,4]],su=cas.reduce((a,q)=>a+q[0],0);let x=Bq;cas.forEach(([w0,H,i])=>{const w=w0*T/su;casa(add(e,v,x+w/2),v,U[1],w,11.4,H,i);x+=w})}
+ cierra()}
+return{Obra,manzana,calvario,ayuntamiento,santaMaria,magdalena,sanJuan,sanFrancisco,fuente}};

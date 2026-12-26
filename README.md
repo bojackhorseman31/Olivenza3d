@@ -34,7 +34,7 @@ A los pocos minutos estará en `https://bojackhorseman31.github.io/Olivenza3d/`.
 | `js/fichas.js` | Fotos, créditos y enlaces de cada lugar |
 | `js/taller.js` | Texturas dibujadas por código y piezas básicas: muros, torres, casas |
 | `js/obra.js` | Animación de construcción: hiladas, andamios, obreros, grúas y polvo |
-| `js/monumentos.js` | Puerta del Calvario, iglesias, ayuntamiento y conventos |
+| `js/monumentos.js` | Puerta del Calvario, iglesias, ayuntamiento, conventos y casas del perímetro de la muralla |
 | `js/plazas.js` | Paseo Grande y Paseo Chico, con su empedrado |
 | `js/gente.js` | Ropa de los vecinos en cada época |
 | `js/calles.js` | Nombres portugueses de las calles y sus placas de azulejo (desactivadas: `VER_PLACAS`) |

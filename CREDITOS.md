@@ -40,7 +40,7 @@ Todas las imágenes de `fotos/` proceden de Wikimedia Commons y están **recorta
 
 Calcadas de [OpenStreetMap](https://www.openstreetmap.org/copyright), © colaboradores de OpenStreetMap, datos bajo licencia ODbL.
 
-El contorno, las palmeras y el empedrado del Paseo Grande y del Paseo Chico siguen la ortofoto del PNOA, © Instituto Geográfico Nacional, CC BY 4.0.
+El contorno, las palmeras y el empedrado del Paseo Grande y del Paseo Chico, y la planta de las casas del perímetro de la muralla medieval, siguen la ortofoto del PNOA, © Instituto Geográfico Nacional, CC BY 4.0.
 
 ## Software y tipografías
 
